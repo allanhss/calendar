@@ -1,5 +1,5 @@
 import {intl} from '#lib';
-import {slots, slotLabelPeriodicity, slotTimeLimits, grid, eventChunks, iEventChunks, snap} from './derived.js';
+import {slots, slotLabelPeriodicity, slotScale, slotTimeLimits, grid, eventChunks, iEventChunks, snap} from './derived.js';
 
 /**
  * TimeGrid + ResourceTimeGrid + ResourceTimeline
@@ -27,6 +27,7 @@ export function TRState(Base) {
             let {chunks, bgChunks, allDayChunks, allDayBgChunks} = $derived.by(eventChunks(mainState, this));
             this.chunks = $derived(chunks);
             this.bgChunks = $derived(bgChunks);
+            this.slotScale = $derived.by(slotScale(mainState, this));
             this.allDayChunks = $derived(allDayChunks);
             this.allDayBgChunks = $derived(allDayBgChunks);
             let {iChunks, allDayIChunks} = $derived.by(iEventChunks(mainState, this));

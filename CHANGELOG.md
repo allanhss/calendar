@@ -1,5 +1,9 @@
 # EventCalendar changelog
 
+## 5.22.0-atitude.1
+December 19, 2026
+* Added `slotHeightEmpty` option: lower slots for the hours without events in `timeGrid` views (fork only)
+
 ## 5.22.0
 November 25, 2026
 * Added React, Vue and Angular components

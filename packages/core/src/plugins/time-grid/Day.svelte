@@ -1,12 +1,11 @@
 <script>
     import {getContext} from 'svelte';
-    import {addDuration, cloneDate, floor, rect} from '#lib';
+    import {addDuration, cloneDate, floor, rect, toSeconds} from '#lib';
     import {BaseDay} from '#components';
 
     let {day, allDay = false, noIeb, noBeb} = $props();
 
-    let {options: {slotHeight}} = $derived(getContext('state'));
-    let {snap} = $derived(getContext('view-state'));
+    let {slotScale, snap} = $derived(getContext('view-state'));
 
     let {dayStart: date, start, resource, disabled, highlight} = $derived(day);
 
@@ -23,7 +22,7 @@
             return addDuration(
                 cloneDate(start),
                 snap.duration,
-                floor((y - dayRect.top) / (slotHeight * snap.ratio * scaleY))
+                floor(slotScale.toSeconds((y - dayRect.top) / scaleY) / toSeconds(snap.duration))
             );
         }
     }

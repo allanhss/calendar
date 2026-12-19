@@ -492,6 +492,7 @@ export namespace Calendar {
         slotDuration?: DurationInput;
         slotEventOverlap?: boolean;
         slotHeight?: number;
+        slotHeightEmpty?: number;
         slotLabelFormat?: Intl.DateTimeFormatOptions | ((time: Date) => Content);
         slotLabelInterval?: DurationInput;
         slotMaxTime?: DurationInput;

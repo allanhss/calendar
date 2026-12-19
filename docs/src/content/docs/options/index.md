@@ -96,6 +96,7 @@ The full list of available options.
 - [slotDuration](slotduration/)
 - [slotEventOverlap](sloteventoverlap/)
 - [slotHeight](slotheight/)
+- [slotHeightEmpty](slotheightempty/)
 - [slotLabelFormat](slotlabelformat/)
 - [slotLabelInterval](slotlabelinterval/)
 - [slotMaxTime](slotmaxtime/)

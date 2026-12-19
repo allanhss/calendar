@@ -21,9 +21,9 @@
     setContext('view-state', viewState);
 
     let {mainEl, snippets, viewDates, options: {allDayContent, allDaySlot, columnWidth, eventGap, nowIndicator: showNowIndicator,
-        scrollTime, slotHeight, slotDuration, theme}} = $derived(mainState);
+        scrollTime, slotHeight, slotHeightEmpty, theme}} = $derived(mainState);
     let {allDayChunks, allDayBgChunks, allDayIChunks, bgChunks, chunks, iChunks, grid, sidebarWidth, slots,
-        slotLabelPeriodicity, slotTimeLimits} = $derived(viewState);
+        slotLabelPeriodicity, slotScale, slotTimeLimits} = $derived(viewState);
 
     let headerHeight = $state(0);
     let allDay = $derived(createAllDayContent(allDayContent, snippets.allDayContent));
@@ -40,9 +40,7 @@
             // The view was destroyed before the tick came
             return;
         }
-        mainEl.scrollTop = (
-            (toSeconds(scrollTime) - toSeconds(slotTimeLimits.min)) / toSeconds(slotDuration) - 0.5
-        ) * slotHeight;
+        mainEl.scrollTop = slotScale.toPixels(toSeconds(scrollTime) - toSeconds(slotTimeLimits.min)) - slotHeight / 2;
     }
 
     // Events reposition
@@ -119,8 +117,13 @@
             <aside class="{theme.sidebar}" aria-hidden="true">
                 {#each slots as slot, i}
                     <div
-                        class={[theme.slot, !i && theme.hidden]}
+                        class={[
+                            theme.slot,
+                            !i && theme.hidden,
+                            slotHeightEmpty !== undefined && slotScale.heights[i] !== slotHeight && theme.slotEmpty
+                        ]}
                         style:--ec-slot-label-periodicity={slot[2]}
+                        style:--ec-slot-height="{slotScale.heights[i]}px"
                     >
                         <time
                             datetime="{slot[0]}"
@@ -128,7 +131,7 @@
                         ></time>
                     </div>
                 {/each}
-                <SlotLines {slots}/>
+                <SlotLines {slots} heights={slotScale.heights}/>
             </aside>
             <div class="{theme.grid}" role="row">
                 {#each grid as days, i}
@@ -137,7 +140,7 @@
                     {/each}
                 {/each}
             </div>
-            <SlotLines {slots}/>
+            <SlotLines {slots} heights={slotScale.heights}/>
             <div class="{theme.events}">
                 {#each chunks as chunk (chunk.id)}
                     <Event {chunk}/>

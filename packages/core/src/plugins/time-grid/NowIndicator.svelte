@@ -1,11 +1,11 @@
 <script>
     import {getContext} from 'svelte';
-    import {datesEqual, toSeconds, intersectionObserver, isRtl} from '#lib';
+    import {datesEqual, intersectionObserver, isRtl} from '#lib';
 
     let {days, span = 1} = $props();
 
-    let {mainEl, now, today, options: {slotDuration, slotHeight, theme}} = $derived(getContext('state'));
-    let {sidebarWidth} = $derived(getContext('view-state'));
+    let {mainEl, now, today, options: {theme}} = $derived(getContext('state'));
+    let {sidebarWidth, slotScale} = $derived(getContext('view-state'));
 
     // Layout
     let {gridColumn, start, end} = $derived.by(() => {
@@ -20,8 +20,7 @@
         if (now < start || now > end) {
             return null;
         }
-        let step = toSeconds(slotDuration);
-        return (now - start) / 1000 / step * slotHeight;
+        return slotScale.toPixels((now - start) / 1000);
     });
 
     // Observe intersections

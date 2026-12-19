@@ -1,6 +1,6 @@
 import {
     addDuration, assign, assignChunkId, cloneDate, createContent, createEventChunk, DAY_IN_SECONDS, eventIntersects,
-    subtractDay
+    floor, max, min, subtractDay
 } from '#lib';
 
 export function createChunks(event, days, withId = true) {
@@ -56,6 +56,38 @@ export function groupChunks(chunks) {
         chunk.group = group;
         chunk.groupColumn = column;
     }
+}
+
+/**
+ * Vertical scale of the grid: converts seconds since `slotMinTime` to pixels and back.
+ * The slots of a label group (e.g. an hour) with no event in any of the days are `emptyHeight` high
+ */
+export function createSlotScale(chunks, count, step, periodicity, height, emptyHeight = height) {
+    let groupStep = step * periodicity;
+    let heights = Array(count).fill(emptyHeight);
+    for (let {top, height: seconds} of chunks) {
+        for (let i = floor(top / groupStep); i < count && (i * groupStep < top + seconds || i * groupStep <= top); ++i) {
+            heights[i] = height;
+        }
+    }
+    let tops = [];
+    let total = 0;
+    for (let slotHeight of heights) {
+        tops.push(total);
+        total += slotHeight * periodicity;
+    }
+
+    return {
+        heights,
+        toPixels(seconds) {
+            let i = max(0, min(count - 1, floor(seconds / groupStep)));
+            return tops[i] + (seconds - i * groupStep) / step * heights[i];
+        },
+        toSeconds(pixels) {
+            let i = max(0, tops.findLastIndex(top => top <= pixels));
+            return i * groupStep + (pixels - tops[i]) / heights[i] * step;
+        }
+    };
 }
 
 export function createAllDayContent(allDayContent, snippet) {

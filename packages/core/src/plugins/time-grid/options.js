@@ -12,6 +12,7 @@ export function createTRROptions(options) {
             scrollTime: '06:00:00',
             slotDuration: '00:30:00',
             slotHeight: 24,  // ec option
+            slotHeightEmpty: undefined,  // ec option
             slotLabelInterval: undefined,
             slotLabelFormat: {
                 hour: 'numeric',
@@ -26,6 +27,7 @@ export function createTRROptions(options) {
             nowIndicator: 'ec-now-indicator',
             sidebar: 'ec-sidebar',
             slot: 'ec-slot',
+            slotEmpty: 'ec-slot-empty',
         });
     }
 }

@@ -1,9 +1,9 @@
 import {untrack} from 'svelte';
 import {
     addDay, addDuration, bgEvent, ceil, cloneDate, createAllDayChunks, createSlots, createSlotTimeLimits,
-    datesEqual, outsideRange, prepareAllDayChunks, todayIn, toSeconds
+    datesEqual, length, outsideRange, prepareAllDayChunks, todayIn, toSeconds
 } from '#lib';
-import {createChunks, groupChunks} from './lib.js';
+import {createChunks, createSlotScale, groupChunks} from './lib.js';
 
 export function grid(mainState, viewState) {
     return () => {
@@ -150,6 +150,18 @@ export function slots(mainState, viewState) {
         });
 
         return slots;
+    };
+}
+
+export function slotScale(mainState, viewState) {
+    return () => {
+        // Dependencies
+        let {options: {slotDuration, slotHeight, slotHeightEmpty}} = mainState;
+        let {chunks, slotLabelPeriodicity, slots} = viewState;
+
+        return createSlotScale(
+            chunks, length(slots), toSeconds(slotDuration), slotLabelPeriodicity, slotHeight, slotHeightEmpty
+        );
     };
 }
 

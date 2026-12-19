@@ -1,18 +1,17 @@
 <script>
     import {getContext} from 'svelte';
-    import {toSeconds} from '#lib';
     import {InteractableEvent} from '#components';
 
     let {chunk} = $props();
 
-    let {options: {slotEventOverlap, slotDuration, slotHeight}} = $derived(getContext('state'));
+    let {options: {slotEventOverlap, slotHeight}} = $derived(getContext('state'));
+    let {slotScale} = $derived(getContext('view-state'));
 
     // Style
     let styles = $derived(style => {
-        let step = toSeconds(slotDuration);
-        let top = chunk.top / step * slotHeight;
-        let height = chunk.height / step * slotHeight || slotHeight;
-        let maxHeight = chunk.maxHeight / step * slotHeight;
+        let top = slotScale.toPixels(chunk.top);
+        let height = slotScale.toPixels(chunk.top + chunk.height) - top || slotHeight;
+        let maxHeight = slotScale.toPixels(chunk.top + chunk.maxHeight) - top;
         style['grid-column'] = chunk.gridColumn;
         style['inset-block-start'] = `${top}px`;
         style['min-block-size'] = `${height}px`;
